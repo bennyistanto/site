@@ -25,6 +25,10 @@ Click on any map to view it in full resolution in a new tab.
 :::
 
 ::: {.gallery-item}
+![2026. BIGC. Anak Krakatau. Python](../assets/image-maps-and-infographics/2026-bigc-anak-krakatau.png){.gallery-img}
+:::
+
+::: {.gallery-item}
 ![2026. The World Bank. Global SPEI - 12 months, Dec 2025. Python](../assets/image-maps-and-infographics/2026-worldbank-spei12-202512.png){.gallery-img}
 :::
 
