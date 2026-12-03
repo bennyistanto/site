@@ -22,8 +22,6 @@ Currently, I work as a [Climate Geographer](https://worldbank.github.io/GOST/con
 
 I run a "casual weekend project" called [Climate Social Responsibility (CSR)](csr.qmd) to provide satellite-based climate and vegetation products for free, including rainfall and rainfall anomaly, dry and wet spells, standardized precipitation index, and crop phenology.
 
-**Disclaimer**: All content on this website does not represent the views of my (current or previous) employer.
-
 **Acknowledgement**: Development of this website is supported by my cheering team [El](https://hi.iam.wijangi.ng) and my beloved wife, [Kiki Kartikasari](https://www.linkedin.com/in/kikikartikasari/).
 
 ---

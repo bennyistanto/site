@@ -1,8 +1,8 @@
 ---
-title: "Fourteen archives, one daily rain record"
+title: "Fifteen archives, one daily rain record"
 author: "Benny Istanto"
 date: "2026-11-26"
-description: "Assembling a daily rain gauge record for Indonesia, 1866 to 2025, from fourteen scattered archives, when the national portal has closed, the global datasets are nearly empty for rain, and the hardest problems turn out to be which day, which place and which code."
+description: "Assembling a daily rain gauge record for Indonesia, 1866 to 2025, from fifteen scattered archives, when the national portal has closed, the global datasets are nearly empty for rain, and the hardest problems turn out to be which day, which place and which code."
 image: "../assets/image-blog/20261126-ten-archives-01-map-sources.png"
 categories:
   - "Climate"
@@ -10,7 +10,7 @@ categories:
   - "Research"
 ---
 
-I wanted one thing that should be simple: a long daily rainfall series for as many Indonesian stations as I could get, in one file, with a note on where each value came from. What I have now is that file: 6.8 million site-days at 1,819 sites, from 1866 to 2025. Getting to it took far longer than expected, and the reason is worth writing down, because it is the kind of problem that does not appear in any method section and quietly corrupts results if you skip it.
+I wanted one thing that should be simple: a long daily rainfall series for as many Indonesian stations as I could get, in one file, with a note on where each value came from. What I have now is that file: 6.9 million site-days at 1,819 sites, from 1866 to 2025. Getting to it took far longer than expected, and the reason is worth writing down, because it is the kind of problem that does not appear in any method section and quietly corrupts results if you skip it.
 
 The record reaches from the Dutch-era sheets of the 1870s to the Ministry of Public Works' rain posts of 2025. A draft release sits in the project's public repository, [wxgrid](https://github.com/bennyistanto/wxgrid), and is described on its [CSR page](../csr/idn-station-rainfall.qmd). The observations keep the terms of the archives they come from; for two of them I am still confirming those terms. The numbers below are measured from that release, by scripts named in the project notes, and I describe patterns rather than reprinting any station's series.
 
@@ -20,26 +20,27 @@ Indonesia has a dense rain gauge network by regional standards, and almost none 
 
 The obvious fallback is the international archives, and for rainfall they disappoint. GHCN-Daily, NOAA's global daily database, has 104 Indonesian stations, but its rainfall is nearly empty after about 2005: a few hundred station-days a year across the whole country. The reason is mechanical, and I find it clarifying. Take Soekarno-Hatta International Airport in Jakarta in 2015. The Global Summary of the Day, which is what reaches GHCN for these stations, has 342 daily precipitation entries that year; by its own attribute flags, 227 of them are "no precipitation reported", most of the rest are partial six-hour sums, and exactly three are complete days built from all four six-hour reports (flag meanings: the [GSOD documentation](https://www.ncei.noaa.gov/data/global-summary-of-the-day/doc/readme.txt)). GHCN keeps the three. The daily rainfall never fully entered the global exchange, so no amount of downloading recovers it.
 
-There is one open door, and it is not BMKG's. The Ministry of Public Works (PU) runs its own network of rain posts for river-basin management and publishes the daily data on its water resources portal ([pdsda.sda.pu.go.id](https://pdsda.sda.pu.go.id/)): 989 posts with rainfall, most of the data from 2016 onward. Everything else lives in scattered files: spreadsheets emailed years ago, a regional archive, an old database on a disk, a set of Dutch-era daily sheets. The release draws values from fourteen of them. The largest are two releases of the Southeast Asian Climate Assessment and Dataset (SACA&D, [sacad.bmkg.go.id](https://sacad.bmkg.go.id/); use is free with acknowledgement of [van den Besselaar et al. 2015](https://doi.org/10.1175/BAMS-D-13-00249.1)), BMKG's own station workbooks, a daily Indonesian database from the ASEAN compendium family, and the PU posts. Different formats, different codes, different conventions. The work was turning them into one table where every value still knows its origin.
+There is one open door, and it is not BMKG's. The Ministry of Public Works (PU) runs its own network of rain posts for river-basin management and publishes the daily data on its water resources portal ([pdsda.sda.pu.go.id](https://pdsda.sda.pu.go.id/)): 989 posts with rainfall, most of the data from 2016 onward. Everything else lives in scattered files: spreadsheets emailed years ago, a regional archive, an old database on a disk, a set of Dutch-era daily sheets. The release draws values from fifteen of them. The largest are two releases of the Southeast Asian Climate Assessment and Dataset (SACA&D, [sacad.bmkg.go.id](https://sacad.bmkg.go.id/); use is free with acknowledgement of [van den Besselaar et al. 2015](https://doi.org/10.1175/BAMS-D-13-00249.1)), BMKG's own station workbooks, a daily Indonesian database from the ASEAN compendium family, and the PU posts. Different formats, different codes, different conventions. The work was turning them into one table where every value still knows its origin.
 
 | Source | What it is | Years | Sites | Site-days supplied |
 |---|---|---|---|---|
-| SACA&D (2022 release) | Regional archive, BMKG and partners | 1866-2008 | 158 | 1,712,726 |
+| SACA&D (2022 release) | Regional archive, BMKG and partners | 1866-2008 | 158 | 1,712,908 |
 | BMKG station workbooks | The 180-station met network | 1980-2021 | 179 | 1,590,535 |
-| ASEAN compendium (daily) | Digitised national database | 1975-2000 | 401 | 1,432,431 |
+| ASEAN compendium (daily) | Digitised national database | 1975-2000 | 401 | 1,430,849 |
 | PU rain posts (SIHKA) | Ministry of Public Works, published online | 1975-2025 | 967 | 1,255,813 |
 | SACA&D (2013 release) | Earlier archive, stations since dropped | 1926-2008 | 44 | 251,140 |
 | West Sumatra rain posts | BMG compilation | 1991-2001 | 53 | 118,464 |
 | East Java Dinas PU posts | Field-collected rain posts | 1950-2006 | 44 | 115,967 |
-| BMKG agro-climate stations | Agricultural research stations | 1973-1995 | 33 | 106,079 |
-| BMKG national daily sheets | Nationwide daily compilation | 1990-2002 | 72 | 76,904 |
+| BMKG agro-climate stations | Agricultural research stations | 1973-1995 | 33 | 106,430 |
+| BMKG national daily sheets | Nationwide daily compilation | 1990-2002 | 78 | 106,084 |
 | Dutch-era daily sheets | Colonial meteorological service | 1879-1916 | 14 | 73,662 |
 | BMKG rain post forms | Regional office forms, NTT, NTB, Bali | 1967-2005 | 6 | 59,093 |
+| ASEAN fire-danger inputs (FDRS) | BMG daily weather for fire-danger rating | 2002-2005 | 71 | 25,985 |
 | South Sumatra district posts | Agriculture office compilations | 2000-2007 | 11 | 12,033 |
 | F-KLIM Sumatera | Multi-variable daily forms | 1991-2001 | 7 | 5,452 |
 | Larantuka climate station | Single station, NTT | 1985-1996 | 1 | 4,179 |
 
-: Fourteen archives. "Site-days supplied" counts the days each one contributes to the released rainfall product, after higher-priority sources had their say; "Sites" counts the sites where it supplies at least one day. Two more archives, GHCN-Daily and SACA&D's series derived from weather reports, are read for cross-checks and supply no value. {tbl-colwidths="[24,30,12,10,24]"}
+: Fifteen archives. "Site-days supplied" counts the days each one contributes to the released rainfall product, after higher-priority sources had their say; "Sites" counts the sites where it supplies at least one day. Two more archives, GHCN-Daily and SACA&D's series derived from weather reports, are read for cross-checks and supply no value. {tbl-colwidths="[24,30,12,10,24]"}
 
 Laid on a map, the compiled sites show what a century and a half of fragmented record-keeping leaves behind: dense in Java, thinner the further east you go, with the PU posts the largest group, 994 of the 1,819 sites, spread through Sulawesi, Kalimantan and Nusa Tenggara.
 
@@ -97,15 +98,15 @@ The rain post forms are the trap I like least, because the same two symbols mean
 
 ## What came out
 
-The result is a single daily rainfall product for Indonesia, 1866 to 2025: 6,814,478 site-days at 1,819 sites, from fourteen archives. Each value carries its source, its original and corrected date, the confidence of that correction, and quality flags, so a later user can be as strict as they need. Nothing is interpolated and nothing is homogenised; every value is an observation at a site.
+The result is a single daily rainfall product for Indonesia, 1866 to 2025: 6,868,594 site-days at 1,819 sites, from fifteen archives. Each value carries its source, its original and corrected date, the confidence of that correction, and quality flags, so a later user can be as strict as they need. Nothing is interpolated and nothing is homogenised; every value is an observation at a site.
 
-The record is long but uneven. One site reports in 1870, 20 in 1900 and 52 in 1940; before 1950 there are 664,796 site-days at 73 sites, all from SACA&D and the Dutch-era sheets. The BMKG and compendium networks carry the record from the 1970s, peaking at 607 sites in 1993, and it thins to 177 by 2010 as several archives end. The PU posts bring it back: 669 sites report in 2021. The BMKG workbooks stop in 2021, so the years after that are PU's alone, and 2023 is thin because the portal holds little for that year.
+The record is long but uneven. One site reports in 1870, 20 in 1900 and 52 in 1940; before 1950 there are 664,796 site-days at 73 sites, all from SACA&D and the Dutch-era sheets. The BMKG and compendium networks carry the record from the 1970s, peaking at 606 sites in 1993, and it thins to 177 by 2010 as several archives end. The PU posts bring it back: 669 sites report in 2021. The BMKG workbooks stop in 2021, so the years after that are PU's alone, and 2023 is thin because the portal holds little for that year.
 
 ![Sites with a value in each year, stacked by the archive family supplying most of that site-year. The regional collections carry the record until 2008, the BMKG network mostly from 1980 to 2021, and the PU posts after that.](../assets/image-blog/20261126-ten-archives-02-coverage.png){fig-alt="Stacked area chart of sites per year 1866 to 2025 in three archive families: green regional collections from the 1880s to 2008, blue BMKG network from 1980 to 2021, orange PU rain posts rising after 2016"}
 
-What all this reconstruction is finally for is a map of the rain itself. Here is the long-term mean annual total at the 458 sites with ten or more nearly complete years. The median site gets about 2,150 mm a year; the driest twentieth of sites get under 1,350 mm and the wettest twentieth over 4,000 mm. On the map the lightest dots gather in Nusa Tenggara, the darkest in western Sumatra and the highlands of Java.
+What all this reconstruction is finally for is a map of the rain itself. Here is the long-term mean annual total at the 460 sites with ten or more nearly complete years. The median site gets about 2,150 mm a year; the driest twentieth of sites get under 1,350 mm and the wettest twentieth over 4,000 mm. On the map the lightest dots gather in Nusa Tenggara, the darkest in western Sumatra and the highlands of Java.
 
-![Mean annual rainfall at 458 sites with ten or more years of at least 300 unflagged daily values, a derived statistic from the compiled daily values. Wettest in the west and the highlands, driest in the southeastern islands.](../assets/image-blog/20261126-ten-archives-05-climatology.png){fig-alt="Map of Indonesia with sites coloured by mean annual rainfall in shades of blue, darker in western Sumatra and the Java highlands, lighter in Nusa Tenggara"}
+![Mean annual rainfall at 460 sites with ten or more years of at least 300 unflagged daily values, a derived statistic from the compiled daily values. Wettest in the west and the highlands, driest in the southeastern islands.](../assets/image-blog/20261126-ten-archives-05-climatology.png){fig-alt="Map of Indonesia with sites coloured by mean annual rainfall in shades of blue, darker in western Sumatra and the Java highlands, lighter in Nusa Tenggara"}
 
 A few honest limits. BMKG's own daily record in this release ends in 2021; the open route forward is the WMO's WIS2 exchange, where BMKG has published daily climate values since May 2025, and the rest needs a formal request. PU's register lists about 1,800 rain posts, but the portal publishes data for 989; whole river-basin offices have none online. Some positions are known only roughly and are flagged as approximate. And for two archives, the ASEAN compendium database and the Dutch-era sheets, I am still tracing the published edition behind the copy I hold.
 
